@@ -192,6 +192,7 @@ input[type=date] {
   color: #17563b;
   margin-top: 15px;
   line-height: 1.6;
+  white-space: pre-line;
 }
 
 .status.error {
@@ -338,25 +339,15 @@ input[type=date] {
     <div id="departure-field">
       <label for="departure">Departure date *</label>
       <input id="departure"
-             type="date">
-    </div>
-
-    <div id="existing-name-field" class="hidden">
-      <label for="existing-name">
-        Name of an already registered guest *
-      </label>
-      <input id="existing-name"
-             type="text"
-             maxlength="150"
-             autocomplete="off"
-             placeholder="Full name">
+             type="date"
+             required>
     </div>
 
   </div>
 
   <p class="muted hidden" id="existing-explanation">
-    Enter the villa number and full name of a guest
-    who has already completed the registration.
+    Enter the villa number and departure date
+    used for the existing registration.
     You can then add new participants.
 
     Previously registered participants cannot
@@ -724,12 +715,12 @@ input[type=date] {
   <button class="button"
           id="submit-button"
           type="submit">
-    Test Registration
+    Submit Registration
   </button>
 
   <div id="result" aria-live="polite"></div>
 
-  <p class="notice" id="test-notice">
+  <p class="notice hidden" id="test-notice">
     <strong>Testing only:</strong>
     This page is not currently saving guest
     details or signatures.
@@ -886,11 +877,8 @@ input[type=date] {
 // CONFIGURATION
 // =====================================================
 
-// Keep true until the registration system has been tested.
 const TEST_MODE = false;
 
-// Existing Google Apps Script deployment.
-// A new deployment version will be required before live use.
 const RENTAL_API_URL =
   'https://script.google.com/macros/s/AKfycbzg-QR_87Lpk_IChM8AQADfGGLN3dAXhMlxrkcq7to0RVFJaD1oB5oYnDKTuBbXD5Et-Q/exec';
 
@@ -905,7 +893,6 @@ const form = document.getElementById('registration');
 
 const villaInput = document.getElementById('villa');
 const departureInput = document.getElementById('departure');
-const existingNameInput = document.getElementById('existing-name');
 
 const newButton = document.getElementById('new-mode');
 const existingButton = document.getElementById('existing-mode');
@@ -938,12 +925,6 @@ function selectMode(mode) {
 
   const existing = mode === 'existing';
 
-  document.getElementById('departure-field')
-    .classList.toggle('hidden', existing);
-
-  document.getElementById('existing-name-field')
-    .classList.toggle('hidden', !existing);
-
   document.getElementById('existing-explanation')
     .classList.toggle('hidden', !existing);
 
@@ -952,12 +933,10 @@ function selectMode(mode) {
       ? '1. Find existing registration'
       : '1. Villa details';
 
-  departureInput.required = !existing;
-  existingNameInput.required = existing;
+  departureInput.required = true;
 
   villaInput.value = '';
   departureInput.value = '';
-  existingNameInput.value = '';
 
   document.getElementById('confirm').checked = false;
 
@@ -966,6 +945,8 @@ function selectMode(mode) {
 
   resultBox.className = '';
   resultBox.textContent = '';
+
+  submitButton.disabled = false;
 
   submitButton.textContent = TEST_MODE
     ? 'Test Registration'
@@ -1004,7 +985,6 @@ function enableSignature(canvas) {
   function size() {
     const rect = canvas.getBoundingClientRect();
 
-    // Hidden guardian pads have zero width. Never resize them to zero.
     if (rect.width < 2 || rect.height < 2) return false;
 
     const scale = Math.min(window.devicePixelRatio || 1, 2);
@@ -1016,7 +996,6 @@ function enableSignature(canvas) {
       return true;
     }
 
-    // Preserve existing strokes when the device rotates or the layout changes.
     const snapshot = document.createElement('canvas');
     snapshot.width = Math.max(1, canvas.width);
     snapshot.height = Math.max(1, canvas.height);
@@ -1354,21 +1333,9 @@ form.addEventListener('submit', async e => {
       );
     }
 
-    if (
-      registrationMode === 'new' &&
-      !departureInput.value
-    ) {
+    if (!departureInput.value) {
       throw new Error(
         'Please enter your departure date.'
-      );
-    }
-
-    if (
-      registrationMode === 'existing' &&
-      !existingNameInput.value.trim()
-    ) {
-      throw new Error(
-        'Please enter the name of an already registered guest.'
       );
     }
 
@@ -1425,7 +1392,7 @@ form.addEventListener('submit', async e => {
       payload = {
         action: 'rentalAddParticipants',
         villa: villa,
-        guestName: existingNameInput.value.trim(),
+        departure: departureInput.value,
         participants: participants
       };
     }
