@@ -178,6 +178,180 @@
       color: #778390;
     }
 
+    .equipment-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .equipment-fields label,
+    .card label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .equipment-fields input,
+    .equipment-fields select,
+    #issuedBy {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 7px;
+      border: 1px solid #cbd5df;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .action-button {
+      display: block;
+      background: #12385b;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 18px;
+      margin-top: 16px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .action-button:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    .secondary-button {
+      background: #e8f0f7;
+      color: #12385b;
+      border: 0;
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .equipment-item {
+      padding: 14px 0;
+      border-top: 1px solid #dce5ed;
+    }
+
+    .equipment-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .equipment-item.returned { opacity: .7; }
+
+    .condition-field {
+      display: block;
+      margin: 10px 0 0 32px;
+      font-size: 14px;
+      color: #354b62;
+    }
+
+    .condition-field select {
+      display: block;
+      margin-top: 5px;
+      padding: 9px;
+      border: 1px solid #cbd5df;
+      border-radius: 8px;
+      font-size: 15px;
+      width: 170px;
+      max-width: 100%;
+    }
+
+    .return-check {
+      display: flex !important;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .return-check input {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .return-check small {
+      display: block;
+      color: #617489;
+      margin-top: 4px;
+      font-weight: normal;
+    }
+
+    .history {
+      margin: 8px 0 0 32px;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    .exchange-form {
+      margin: 14px 0 0 32px;
+      padding: 14px;
+      background: #f5f8fb;
+      border-radius: 10px;
+    }
+
+    .exchange-form label,
+    #returnPanel label:not(.choice) {
+      display: block;
+      margin: 10px 0;
+    }
+
+    .exchange-form input,
+    .exchange-form select,
+    #receivedBy {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #cbd5df;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .choice {
+      display: block;
+      margin: 12px 0;
+      font-weight: normal !important;
+    }
+
+    #returnSignature {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: white;
+      border: 1px solid #a7b8c8;
+      border-radius: 8px;
+      touch-action: none;
+      margin: 12px 0;
+    }
+
+    .pdf-panel {
+      border-left: 4px solid #12385b;
+    }
+
+    .pdf-message {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #354b62;
+      overflow-wrap: anywhere;
+    }
+
+    .pdf-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #12385b;
+    }
+
+    [hidden] { display: none !important; }
+
     @media (max-width: 600px) {
       .villa-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -188,59 +362,15 @@
         font-size: 17px;
       }
 
-      .tab {
-        font-size: 12px;
+      .tab { font-size: 12px; }
+
+      .equipment-fields {
+        grid-template-columns: 1fr;
       }
     }
-    .equipment-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.equipment-fields label,
-.card label {
-  display: block;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.equipment-fields input,
-.equipment-fields select,
-#issuedBy {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin-top: 7px;
-  border: 1px solid #cbd5df;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-@media (max-width: 600px) {
-  .equipment-fields {
-    grid-template-columns: 1fr;
-  }
-}
-    .action-button { display:block; background:#12385b; color:white; border:0; border-radius:8px; padding:13px 18px; margin-top:16px; font-weight:bold; font-size:15px; cursor:pointer; }
-    .action-button:disabled { opacity:.55; cursor:wait; }
-    .secondary-button { background:#e8f0f7; color:#12385b; border:0; border-radius:7px; padding:10px 12px; font-weight:bold; cursor:pointer; }
-    .equipment-item { padding:14px 0; border-top:1px solid #dce5ed; }
-    .equipment-item-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .equipment-item.returned { opacity:.7; }
-    .condition-field { display:block; margin:10px 0 0 32px; font-size:14px; color:#354b62; }
-    .condition-field select { display:block; margin-top:5px; padding:9px; border:1px solid #cbd5df; border-radius:8px; font-size:15px; width:170px; max-width:100%; }
-    .return-check { display:flex!important; align-items:center; gap:12px; flex:1; cursor:pointer; }
-    .return-check input { width:20px; height:20px; flex-shrink:0; }
-    .return-check small { display:block; color:#617489; margin-top:4px; font-weight:normal; }
-    .history { margin:8px 0 0 32px; font-size:12px; color:#64748b; line-height:1.7; }
-    .exchange-form { margin:14px 0 0 32px; padding:14px; background:#f5f8fb; border-radius:10px; }
-    .exchange-form label, #returnPanel label:not(.choice) { display:block; margin:10px 0; }
-    .exchange-form input, .exchange-form select, #receivedBy { width:100%; padding:12px; margin-top:6px; border:1px solid #cbd5df; border-radius:8px; font-size:16px; }
-    .choice { display:block; margin:12px 0; font-weight:normal!important; }
-    #returnSignature { display:block; width:100%; height:auto; background:white; border:1px solid #a7b8c8; border-radius:8px; touch-action:none; margin:12px 0; }
-    [hidden] { display:none!important; }
   </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 </head>
 
 <body>
@@ -304,8 +434,11 @@
     let staffNames = [];
     let currentTab = "REGISTERED";
 
-    // Remember manually opened/closed dates.
     const expandedDates = {};
+
+    // =====================================================
+    // BACKEND API
+    // =====================================================
 
     async function apiCall(action, payload = {}) {
       const response = await fetch(API_URL, {
@@ -369,9 +502,12 @@
       const lastExpandedDay = new Date(today);
       lastExpandedDay.setDate(today.getDate() + 3);
 
-      // Past dates remain expanded so overdue returns are visible.
       return date <= lastExpandedDay;
     }
+
+    // =====================================================
+    // REGISTRATION DASHBOARD
+    // =====================================================
 
     async function loadRegistrations() {
       const status = document.getElementById("status");
@@ -465,7 +601,6 @@
       list.innerHTML = dates.map(dateKey => {
         const savedState = expandedDates[currentTab + "|" + dateKey];
 
-        // When searching, show matching villas immediately.
         const open = search
           ? true
           : savedState !== undefined
@@ -515,250 +650,1368 @@
     document.getElementById("registrationList")
       .addEventListener("click", function(event) {
         const dateButton = event.target.closest("[data-date]");
+
         if (dateButton) {
           toggleDate(dateButton.dataset.date);
           return;
         }
 
         const villaButton = event.target.closest("[data-rental-id]");
+
         if (villaButton) {
           openRegistration(villaButton.dataset.rentalId);
         }
       });
 
-function finOptions(selected = '') {
-  const sizes = ['Kids Blue','Kids Pink','34-35','36-37','38-39','40-41','42-43','44-45'];
-  return '<option value="">No fins</option>' + sizes.map(s =>
-    `<option value="${escapeHtml(s)}" ${s === selected ? 'selected' : ''}>${escapeHtml(s)}</option>`
-  ).join('');
-}
+    // =====================================================
+    // OPTIONS
+    // =====================================================
 
-function staffOptions() {
-  return '<option value="">Select staff member</option>' + staffNames.map(n =>
-    `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`
-  ).join('');
-}
+    function finOptions(selected = '') {
+      const sizes = [
+        'Kids Blue',
+        'Kids Pink',
+        '34-35',
+        '36-37',
+        '38-39',
+        '40-41',
+        '42-43',
+        '44-45'
+      ];
 
-function showRegistrationPage(registration, content) {
-  document.querySelector('.container').innerHTML = `
-    <button class="back-button" type="button" onclick="location.reload()">← Back to Dashboard</button>
-    <h2>Villa ${escapeHtml(registration.villa)}</h2>
-    <p>Departure: ${escapeHtml(displayDate(registration.departure))}</p>
-    ${content}`;
-}
+      return '<option value="">No fins</option>' + sizes.map(s =>
+        `<option value="${escapeHtml(s)}" ${s === selected ? 'selected' : ''}>${escapeHtml(s)}</option>`
+      ).join('');
+    }
 
-async function openRegistration(rentalId) {
-  const registration = registrations.find(item => item.rentalId === rentalId);
-  if (!registration) return alert('Registration not found.');
-  if (registration.status === 'REGISTERED') {
-    const rows = registration.participants.map(guest => `
-      <div class="card"><h3>${escapeHtml(guest.name)} — Age ${escapeHtml(guest.age)}</h3>
-        <div class="equipment-fields" data-participant="${escapeHtml(guest.participantId)}">
-          <label>Mask Number<input class="mask" type="text" placeholder="e.g. 098 or S1"></label>
-          <label>Snorkel Number<input class="snorkel" type="text" placeholder="e.g. 111 or S20"></label>
-          <label>Fin Size<select class="fins">${finOptions()}</select></label>
-          <label>Bag Number<input class="bag" type="text" placeholder="e.g. 12"></label>
+    function staffOptions() {
+      return '<option value="">Select staff member</option>' + staffNames.map(n =>
+        `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`
+      ).join('');
+    }
+
+    function showRegistrationPage(registration, content) {
+      document.querySelector('.container').innerHTML = `
+        <button class="back-button" type="button" onclick="location.reload()">
+          ← Back to Dashboard
+        </button>
+
+        <h2>Villa ${escapeHtml(registration.villa)}</h2>
+
+        <p>
+          Departure: ${escapeHtml(displayDate(registration.departure))}
+        </p>
+
+        ${content}
+      `;
+    }
+
+    // =====================================================
+    // OPEN REGISTRATION
+    // =====================================================
+
+    async function openRegistration(rentalId) {
+      const registration = registrations.find(
+        item => item.rentalId === rentalId
+      );
+
+      if (!registration) {
+        return alert('Registration not found.');
+      }
+
+      if (registration.status === 'REGISTERED') {
+        const rows = registration.participants.map(guest => `
+          <div class="card">
+            <h3>
+              ${escapeHtml(guest.name)} — Age ${escapeHtml(guest.age)}
+            </h3>
+
+            <div
+              class="equipment-fields"
+              data-participant="${escapeHtml(guest.participantId)}"
+            >
+              <label>
+                Mask Number
+                <input class="mask" type="text" placeholder="e.g. 098 or S1">
+              </label>
+
+              <label>
+                Snorkel Number
+                <input class="snorkel" type="text" placeholder="e.g. 111 or S20">
+              </label>
+
+              <label>
+                Fin Size
+                <select class="fins">${finOptions()}</select>
+              </label>
+
+              <label>
+                Bag Number
+                <input class="bag" type="text" placeholder="e.g. 12">
+              </label>
+            </div>
+          </div>
+        `).join('');
+
+        showRegistrationPage(registration, rows + `
+          <div class="card">
+            <label>
+              Issued By
+              <select id="issuedBy">${staffOptions()}</select>
+            </label>
+
+            <button
+              id="saveIssueButton"
+              class="action-button"
+              onclick="saveEquipment('${escapeHtml(rentalId)}')"
+            >
+              Save & Issue Equipment
+            </button>
+
+            <p id="issueMessage" role="status"></p>
+          </div>
+        `);
+
+        return;
+      }
+
+      showRegistrationPage(
+        registration,
+        '<div class="card" id="equipmentDetail">Loading equipment...</div>'
+      );
+
+      try {
+        const details = await apiCall(
+          'rentalGetEquipmentDetails',
+          { rentalId }
+        );
+
+        renderEquipmentDetails(registration, details);
+
+      } catch (error) {
+        document.getElementById('equipmentDetail').textContent =
+          'Error: ' + error.message;
+      }
+    }
+
+    // =====================================================
+    // EQUIPMENT DETAILS
+    // =====================================================
+
+    function renderEquipmentDetails(registration, details) {
+      const outstanding = details.equipment.filter(
+        e => e.status === 'ISSUED'
+      );
+
+      const guestMap = Object.fromEntries(
+        registration.participants.map(
+          p => [p.participantId, p.name]
+        )
+      );
+
+      const historyById = {};
+
+      (details.history || []).forEach(
+        h => (historyById[h.equipmentId] ||= []).push(h)
+      );
+
+      const rows = details.equipment.map(e => {
+        const history = historyById[e.equipmentId] || [];
+
+        return `
+          <div class="equipment-item ${e.status !== 'ISSUED' ? 'returned' : ''}">
+            <div class="equipment-item-top">
+              <label class="return-check">
+                <input
+                  type="checkbox"
+                  class="return-item"
+                  value="${escapeHtml(e.equipmentId)}"
+                  ${e.status !== 'ISSUED' ? 'disabled' : ''}
+                  onchange="updateFinalReturnUI()"
+                >
+
+                <span>
+                  <strong>${escapeHtml(guestMap[e.participantId] || 'Guest')}</strong>
+                  — ${escapeHtml(e.type)}:
+                  <strong>${escapeHtml(e.number)}</strong>
+
+                  <small>
+                    ${e.status === 'ISSUED'
+                      ? 'Currently issued'
+                      : escapeHtml(
+                          e.status.charAt(0) +
+                          e.status.slice(1).toLowerCase()
+                        )
+                    }
+                  </small>
+                </span>
+              </label>
+
+              ${e.status === 'ISSUED'
+                ? `<button
+                    type="button"
+                    class="secondary-button"
+                    data-exchange="${escapeHtml(e.equipmentId)}"
+                  >
+                    Exchange
+                  </button>`
+                : ''
+              }
+            </div>
+
+            ${e.status === 'ISSUED'
+              ? `<label class="condition-field">
+                  Condition when resolving this item
+
+                  <select
+                    class="return-condition"
+                    data-equipment-id="${escapeHtml(e.equipmentId)}"
+                  >
+                    <option value="RETURNED">Returned</option>
+                    <option value="DAMAGED">Damaged</option>
+                    <option value="LOST">Lost</option>
+                  </select>
+                </label>`
+              : ''
+            }
+
+            ${history.length
+              ? `<div class="history">
+                  ${history.map(h =>
+                    `Previously ${escapeHtml(h.previousNumber)}
+                    → ${escapeHtml(h.newNumber)}
+                    · ${escapeHtml(h.exchangedBy)}
+                    · ${escapeHtml(h.exchangedAt)}`
+                  ).join('<div></div>')}
+                </div>`
+              : ''
+            }
+
+            ${e.status !== 'ISSUED'
+              ? `<div class="history">
+                  Recorded by ${escapeHtml(e.receivedBy || 'Staff')}
+                  ${e.returnMethod
+                    ? ' · ' + escapeHtml(e.returnMethod)
+                    : ''
+                  }
+                </div>`
+              : ''
+            }
+
+            <div
+              class="exchange-form"
+              id="exchange-${escapeHtml(e.equipmentId)}"
+              hidden
+            >
+              <label>
+                New ${escapeHtml(e.type)}
+                ${e.type.toLowerCase() === 'fins' ? 'size' : 'number'}
+
+                ${e.type.toLowerCase() === 'fins'
+                  ? `<select class="new-number">${finOptions(e.number)}</select>`
+                  : '<input class="new-number" type="text" placeholder="New number">'
+                }
+              </label>
+
+              <label>
+                Exchanged By
+                <select class="exchange-staff">${staffOptions()}</select>
+              </label>
+
+              <button
+                class="action-button"
+                type="button"
+                data-save-exchange="${escapeHtml(e.equipmentId)}"
+              >
+                Save Exchange
+              </button>
+
+              <p class="form-message" role="status"></p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const complete = details.status === 'COMPLETED';
+
+      showRegistrationPage(registration, `
+        <div class="card">
+          <h3>
+            ${complete
+              ? 'Equipment Returned'
+              : 'Equipment Currently Issued'
+            }
+          </h3>
+
+          <p>
+            ${outstanding.length}
+            item${outstanding.length === 1 ? '' : 's'} outstanding
+          </p>
+
+          ${rows || '<p>No equipment recorded.</p>'}
         </div>
-      </div>`).join('');
-    showRegistrationPage(registration, rows + `
-      <div class="card"><label>Issued By<select id="issuedBy">${staffOptions()}</select></label>
-        <button id="saveIssueButton" class="action-button" onclick="saveEquipment('${escapeHtml(rentalId)}')">Save & Issue Equipment</button>
-        <p id="issueMessage" role="status"></p></div>`);
-    return;
-  }
-  showRegistrationPage(registration, '<div class="card" id="equipmentDetail">Loading equipment...</div>');
-  try {
-    const details = await apiCall('rentalGetEquipmentDetails', { rentalId });
-    renderEquipmentDetails(registration, details);
-  } catch (error) {
-    document.getElementById('equipmentDetail').textContent = 'Error: ' + error.message;
-  }
-}
 
-function renderEquipmentDetails(registration, details) {
-  const outstanding = details.equipment.filter(e => e.status === 'ISSUED');
-  const guestMap = Object.fromEntries(registration.participants.map(p => [p.participantId, p.name]));
-  const historyById = {};
-  (details.history || []).forEach(h => (historyById[h.equipmentId] ||= []).push(h));
-  const rows = details.equipment.map(e => {
-    const history = historyById[e.equipmentId] || [];
-    return `<div class="equipment-item ${e.status !== 'ISSUED' ? 'returned' : ''}">
-      <div class="equipment-item-top">
-        <label class="return-check"><input type="checkbox" class="return-item" value="${escapeHtml(e.equipmentId)}" ${e.status !== 'ISSUED' ? 'disabled' : ''} onchange="updateFinalReturnUI()">
-          <span><strong>${escapeHtml(guestMap[e.participantId] || 'Guest')}</strong> — ${escapeHtml(e.type)}: <strong>${escapeHtml(e.number)}</strong>
-          <small>${e.status === 'ISSUED' ? 'Currently issued' : escapeHtml(e.status.charAt(0) + e.status.slice(1).toLowerCase())}</small></span>
-        </label>
-        ${e.status === 'ISSUED' ? `<button type="button" class="secondary-button" data-exchange="${escapeHtml(e.equipmentId)}">Exchange</button>` : ''}
-      </div>
-      ${e.status === 'ISSUED' ? `<label class="condition-field">Condition when resolving this item
-        <select class="return-condition" data-equipment-id="${escapeHtml(e.equipmentId)}">
-          <option value="RETURNED">Returned</option>
-          <option value="DAMAGED">Damaged</option>
-          <option value="LOST">Lost</option>
-        </select>
-      </label>` : ''}
-      ${history.length ? `<div class="history">${history.map(h => `Previously ${escapeHtml(h.previousNumber)} → ${escapeHtml(h.newNumber)} · ${escapeHtml(h.exchangedBy)} · ${escapeHtml(h.exchangedAt)}`).join('<div></div>')}</div>` : ''}
-      ${e.status !== 'ISSUED' ? `<div class="history">Recorded by ${escapeHtml(e.receivedBy || 'Staff')}${e.returnMethod ? ' · ' + escapeHtml(e.returnMethod) : ''}</div>` : ''}
-      <div class="exchange-form" id="exchange-${escapeHtml(e.equipmentId)}" hidden>
-        <label>New ${escapeHtml(e.type)} ${e.type.toLowerCase() === 'fins' ? 'size' : 'number'}
-          ${e.type.toLowerCase() === 'fins' ? `<select class="new-number">${finOptions(e.number)}</select>` : '<input class="new-number" type="text" placeholder="New number">'}
-        </label>
-        <label>Exchanged By<select class="exchange-staff">${staffOptions()}</select></label>
-        <button class="action-button" type="button" data-save-exchange="${escapeHtml(e.equipmentId)}">Save Exchange</button>
-        <p class="form-message" role="status"></p>
-      </div>
-    </div>`;
-  }).join('');
-  const complete = details.status === 'COMPLETED';
-  showRegistrationPage(registration, `
-    <div class="card"><h3>${complete ? 'Equipment Returned' : 'Equipment Currently Issued'}</h3>
-      <p>${outstanding.length} item${outstanding.length === 1 ? '' : 's'} outstanding</p>
-      ${rows || '<p>No equipment recorded.</p>'}</div>
-    ${!complete ? `<div class="card" id="returnPanel">
-      <h3>Return Equipment</h3>
-      <p>Tick the items being resolved and select Returned, Damaged or Lost for each. Partial returns do not need a guest signature.</p>
-      <label>Received By<select id="receivedBy">${staffOptions()}</select></label>
-      <div id="finalReturnPanel" hidden>
-        <h3>Final Return Confirmation</h3>
-        <label class="choice"><input type="radio" name="returnMethod" value="GUEST" checked onchange="updateReturnMethod()"> Guest signature</label>
-        <label class="choice"><input type="radio" name="returnMethod" value="RECEPTION" onchange="updateReturnMethod()"> Reception (no guest signature)</label>
-        <div id="signaturePanel"><p>Ask the guest to sign below:</p>
-          <canvas id="returnSignature" width="600" height="220" aria-label="Guest return signature area"></canvas>
-          <button type="button" class="secondary-button" onclick="clearReturnSignature()">Clear Signature</button>
+        <div class="card pdf-panel">
+          <h3>Issued Equipment PDF</h3>
+
+          <p
+            id="pdfStatus"
+            class="pdf-message"
+            role="status"
+          >
+            Checking PDF...
+          </p>
+
+          <div id="pdfLinkPanel"></div>
+
+          <button
+            id="retryPDFButton"
+            class="action-button"
+            type="button"
+            onclick="retryIssuedPDF('${escapeHtml(registration.rentalId)}')"
+            hidden
+          >
+            Generate / Retry PDF
+          </button>
         </div>
-      </div>
-      <button id="saveReturnButton" class="action-button" type="button" onclick="saveReturn('${escapeHtml(registration.rentalId)}')">Save Selected Returns</button>
-      <p id="returnMessage" role="status"></p>
-    </div>` : ''}`);
-  if (!complete) {
-    document.querySelectorAll('[data-exchange]').forEach(btn => btn.addEventListener('click', () => {
-      const form = document.getElementById('exchange-' + btn.dataset.exchange);
-      form.hidden = !form.hidden;
-    }));
-    document.querySelectorAll('[data-save-exchange]').forEach(btn => btn.addEventListener('click', () => saveExchange(registration.rentalId, btn.dataset.saveExchange)));
-    setupSignature();
-    updateFinalReturnUI();
-  }
-}
 
-async function saveEquipment(rentalId) {
-  const issuedBy = document.getElementById('issuedBy').value.trim();
-  const message = document.getElementById('issueMessage');
-  const button = document.getElementById('saveIssueButton');
-  if (!issuedBy) return message.textContent = 'Please select a staff member.';
-  const items = [...document.querySelectorAll('.equipment-fields')].map(row => ({
-    participantId: row.dataset.participant,
-    mask: row.querySelector('.mask').value.trim(),
-    snorkel: row.querySelector('.snorkel').value.trim(),
-    fins: row.querySelector('.fins').value,
-    bag: row.querySelector('.bag').value.trim()
-  }));
-  if (!items.some(i => i.mask || i.snorkel || i.fins || i.bag)) return message.textContent = 'Please enter at least one equipment item.';
-  button.disabled = true;
-  message.textContent = 'Saving equipment...';
-  try {
-    await apiCall('rentalIssueEquipment', { rentalId, issuedBy, items });
-    alert('Equipment issued successfully.');
-    location.reload();
-  } catch (error) { message.textContent = 'Error: ' + error.message; button.disabled = false; }
-}
+        ${!complete
+          ? `<div class="card" id="returnPanel">
+              <h3>Return Equipment</h3>
 
-async function saveExchange(rentalId, equipmentId) {
-  const form = document.getElementById('exchange-' + equipmentId);
-  const newNumber = form.querySelector('.new-number').value.trim();
-  const exchangedBy = form.querySelector('.exchange-staff').value.trim();
-  const message = form.querySelector('.form-message');
-  const button = form.querySelector('[data-save-exchange]');
-  if (!newNumber || !exchangedBy) return message.textContent = 'Enter the new number and select a staff member.';
-  button.disabled = true;
-  message.textContent = 'Saving exchange...';
-  try {
-    await apiCall('rentalExchangeEquipment', { rentalId, equipmentId, newNumber, exchangedBy });
-    await openRegistration(rentalId);
-  } catch (error) { message.textContent = 'Error: ' + error.message; button.disabled = false; }
-}
+              <p>
+                Tick the items being resolved and select Returned,
+                Damaged or Lost for each. Partial returns do not
+                need a guest signature.
+              </p>
 
-let signatureCanvas, signatureCtx, signatureDrawing = false, signatureHasInk = false;
-function setupSignature() {
-  signatureCanvas = document.getElementById('returnSignature');
-  if (!signatureCanvas) return;
-  signatureCtx = signatureCanvas.getContext('2d');
-  signatureHasInk = false;
-  signatureCtx.strokeStyle = '#12385b';
-  signatureCtx.lineWidth = 3;
-  signatureCtx.lineCap = 'round';
-  signatureCtx.lineJoin = 'round';
-  const point = event => {
-    const rect = signatureCanvas.getBoundingClientRect();
-    return { x: (event.clientX - rect.left) * signatureCanvas.width / rect.width,
-      y: (event.clientY - rect.top) * signatureCanvas.height / rect.height };
-  };
-  signatureCanvas.addEventListener('pointerdown', event => {
-    event.preventDefault(); signatureCanvas.setPointerCapture(event.pointerId);
-    signatureDrawing = true; signatureHasInk = true;
-    const p = point(event); signatureCtx.beginPath(); signatureCtx.moveTo(p.x, p.y);
-    signatureCtx.lineTo(p.x + .1, p.y + .1); signatureCtx.stroke();
-  });
-  signatureCanvas.addEventListener('pointermove', event => {
-    if (!signatureDrawing) return;
-    event.preventDefault(); const p = point(event);
-    signatureCtx.lineTo(p.x, p.y); signatureCtx.stroke();
-  });
-  ['pointerup','pointercancel','lostpointercapture'].forEach(type => signatureCanvas.addEventListener(type, () => signatureDrawing = false));
-}
-function clearReturnSignature() {
-  if (signatureCanvas && signatureCtx) signatureCtx.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
-  signatureHasInk = false;
-}
-function updateReturnMethod() {
-  const guest = document.querySelector('input[name="returnMethod"]:checked')?.value === 'GUEST';
-  const panel = document.getElementById('signaturePanel');
-  if (panel) panel.hidden = !guest;
-}
-function updateFinalReturnUI() {
-  const selectable = [...document.querySelectorAll('.return-item:not(:disabled)')];
-  const selected = selectable.filter(box => box.checked);
-  const final = selected.length > 0 && selected.length === selectable.length;
-  document.getElementById('finalReturnPanel').hidden = !final;
-  document.getElementById('saveReturnButton').textContent = final ? 'Complete Final Return' : 'Save Selected Returns';
-  if (final) updateReturnMethod();
-}
-async function saveReturn(rentalId) {
-  const selected = [...document.querySelectorAll('.return-item:checked')].map(box => box.value);
-  const outcomes = {};
-  selected.forEach(id => {
-    const condition = [...document.querySelectorAll('.return-condition')].find(el => el.dataset.equipmentId === id);
-    outcomes[id] = condition ? condition.value : 'RETURNED';
-  });
-  const allOutstanding = document.querySelectorAll('.return-item:not(:disabled)').length;
-  const receivedBy = document.getElementById('receivedBy').value.trim();
-  const message = document.getElementById('returnMessage');
-  const button = document.getElementById('saveReturnButton');
-  if (!selected.length) return message.textContent = 'Select at least one item to return.';
-  if (!receivedBy) return message.textContent = 'Please select who received the equipment.';
-  const final = selected.length === allOutstanding;
-  const method = final ? document.querySelector('input[name="returnMethod"]:checked')?.value : '';
-  if (final && method === 'GUEST' && !signatureHasInk) return message.textContent = 'Please ask the guest to sign.';
-  const signatureData = final && method === 'GUEST' ? signatureCanvas.toDataURL('image/png') : '';
-  button.disabled = true;
-  message.textContent = 'Saving return...';
-  try {
-    const result = await apiCall('rentalReturnEquipment', { rentalId, equipmentIds: selected, outcomes, receivedBy, method, signatureData });
-    alert(result.finalReturn ? 'All equipment returned. Registration completed.' : 'Partial return saved.');
-    location.reload();
-  } catch (error) { message.textContent = 'Error: ' + error.message; button.disabled = false; }
-}
+              <label>
+                Received By
+                <select id="receivedBy">${staffOptions()}</select>
+              </label>
 
-window.onload = async function() {
-  try {
-    staffNames = await apiCall("rentalGetStaffList");
-  } catch (error) {
-    console.error("Could not load staff names:", error);
-    staffNames = [];
-  }
+              <div id="finalReturnPanel" hidden>
+                <h3>Final Return Confirmation</h3>
 
-  await loadRegistrations();
-};
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="returnMethod"
+                    value="GUEST"
+                    checked
+                    onchange="updateReturnMethod()"
+                  >
+                  Guest signature
+                </label>
+
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="returnMethod"
+                    value="RECEPTION"
+                    onchange="updateReturnMethod()"
+                  >
+                  Reception (no guest signature)
+                </label>
+
+                <div id="signaturePanel">
+                  <p>Ask the guest to sign below:</p>
+
+                  <canvas
+                    id="returnSignature"
+                    width="600"
+                    height="220"
+                    aria-label="Guest return signature area"
+                  ></canvas>
+
+                  <button
+                    type="button"
+                    class="secondary-button"
+                    onclick="clearReturnSignature()"
+                  >
+                    Clear Signature
+                  </button>
+                </div>
+              </div>
+
+              <button
+                id="saveReturnButton"
+                class="action-button"
+                type="button"
+                onclick="saveReturn('${escapeHtml(registration.rentalId)}')"
+              >
+                Save Selected Returns
+              </button>
+
+              <p id="returnMessage" role="status"></p>
+            </div>`
+          : ''
+        }
+      `);
+
+      if (!complete) {
+        document.querySelectorAll('[data-exchange]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const form = document.getElementById(
+              'exchange-' + btn.dataset.exchange
+            );
+
+            form.hidden = !form.hidden;
+          });
+        });
+
+        document.querySelectorAll('[data-save-exchange]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            saveExchange(
+              registration.rentalId,
+              btn.dataset.saveExchange
+            );
+          });
+        });
+
+        setupSignature();
+        updateFinalReturnUI();
+      }
+
+      checkIssuedPDF(registration.rentalId);
+    }
+
+    // =====================================================
+    // ISSUE EQUIPMENT
+    // =====================================================
+
+    async function saveEquipment(rentalId) {
+      const issuedBy = document.getElementById('issuedBy').value.trim();
+      const message = document.getElementById('issueMessage');
+      const button = document.getElementById('saveIssueButton');
+
+      if (!issuedBy) {
+        message.textContent = 'Please select a staff member.';
+        return;
+      }
+
+      const items = [
+        ...document.querySelectorAll('.equipment-fields')
+      ].map(row => ({
+        participantId: row.dataset.participant,
+        mask: row.querySelector('.mask').value.trim(),
+        snorkel: row.querySelector('.snorkel').value.trim(),
+        fins: row.querySelector('.fins').value,
+        bag: row.querySelector('.bag').value.trim()
+      }));
+
+      if (!items.some(i =>
+        i.mask || i.snorkel || i.fins || i.bag
+      )) {
+        message.textContent =
+          'Please enter at least one equipment item.';
+        return;
+      }
+
+      button.disabled = true;
+      message.textContent = 'Saving equipment...';
+
+      try {
+        await apiCall('rentalIssueEquipment', {
+          rentalId,
+          issuedBy,
+          items
+        });
+
+      } catch (error) {
+        message.textContent = 'Error: ' + error.message;
+        button.disabled = false;
+        return;
+      }
+
+      // Equipment is now saved. PDF generation is separate.
+      message.textContent =
+        'Equipment issued successfully. Generating PDF...';
+
+      try {
+        const result = await generateIssuedPDF(rentalId);
+
+        if (result.signatureWarnings?.length) {
+          alert(
+            'Equipment issued and PDF saved.\n\n' +
+            'Please check the PDF signatures:\n' +
+            result.signatureWarnings.join('\n')
+          );
+        } else {
+          alert('Equipment issued and PDF saved successfully.');
+        }
+
+      } catch (error) {
+        alert(
+          'Equipment was issued successfully, but the PDF could not be saved.\n\n' +
+          error.message +
+          '\n\nYou can retry from the Issued tab.'
+        );
+      }
+
+      location.reload();
+    }
+
+    // =====================================================
+    // PDF HELPERS
+    // =====================================================
+
+    function pdfAscii(value) {
+      return String(value ?? '')
+        .replace(/[\u2010-\u2015]/g, '-')
+        .replace(/[^\x20-\x7E]/g, '')
+        .trim();
+    }
+
+    function pdfDate(value, pattern) {
+      if (!value) return '';
+
+      const match = String(value).match(
+        /^(\d{4})-(\d{2})-(\d{2})$/
+      );
+
+      if (!match) return String(value);
+
+      const year = match[1];
+      const month = match[2];
+      const day = match[3];
+
+      const months = [
+        'Jan', 'Feb', 'Mar', 'Apr',
+        'May', 'Jun', 'Jul', 'Aug',
+        'Sep', 'Oct', 'Nov', 'Dec'
+      ];
+
+      if (pattern === 'dd') return day;
+      if (pattern === 'MMM') return months[Number(month) - 1];
+      if (pattern === 'dd/MM/yyyy') {
+        return `${day}/${month}/${year}`;
+      }
+      if (pattern === 'dd/MM/yy') {
+        return `${day}/${month}/${year.slice(-2)}`;
+      }
+
+      return `${year}-${month}-${day}`;
+    }
+
+    function pdfBase64ToBytes(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+
+      return bytes;
+    }
+
+    function pdfBytesToBase64(bytes) {
+      let binary = '';
+      const chunkSize = 32768;
+
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(
+          ...bytes.subarray(i, i + chunkSize)
+        );
+      }
+
+      return btoa(binary);
+    }
+
+    function pdfSignatureId(ref) {
+      const raw = String(ref || '').trim();
+
+      const match =
+        raw.match(/\/file\/d\/([\w-]+)/) ||
+        raw.match(/[?&]id=([\w-]+)/);
+
+      return match ? match[1] : raw;
+    }
+
+    // =====================================================
+    // GENERATE ORIGINAL TWO-PAGE PDF
+    // =====================================================
+
+    async function generateIssuedPDF(rentalId) {
+      if (!window.PDFLib) {
+        throw new Error(
+          'PDF library did not load. Please check your internet connection.'
+        );
+      }
+
+      const input = await apiCall('rentalIssueEquipment', {
+        rentalId,
+        pdfAction: 'getInputs'
+      });
+
+      if (input.alreadyExists) {
+        return {
+          ...input,
+          signatureWarnings: []
+        };
+      }
+
+      const guests = input.guests || [];
+      const items = input.items || [];
+
+      if (!guests.length || guests.length > 8) {
+        throw new Error('Expected 1 to 8 participants.');
+      }
+
+      const pdf = await PDFLib.PDFDocument.load(
+        pdfBase64ToBytes(input.templateBase64)
+      );
+
+      if (pdf.getPageCount() !== 2) {
+        throw new Error(
+          'Original template must have exactly two pages.'
+        );
+      }
+
+      const normal = await pdf.embedFont(
+        PDFLib.StandardFonts.Helvetica
+      );
+
+      const navy = PDFLib.rgb(
+        0.08,
+        0.22,
+        0.36
+      );
+
+      const p1 = pdf.getPage(0);
+      const p2 = pdf.getPage(1);
+
+      // The original generator uses the first page height
+      // for the calibrated positions.
+      const H = p1.getHeight();
+
+      function put(
+        page,
+        value,
+        left,
+        topBaseline,
+        width,
+        size = 10,
+        align = 'left'
+      ) {
+        const text = pdfAscii(value);
+
+        if (!text) return;
+
+        let fontSize = size;
+
+        while (
+          fontSize > 5.5 &&
+          normal.widthOfTextAtSize(text, fontSize) > width - 4
+        ) {
+          fontSize -= 0.25;
+        }
+
+        if (
+          normal.widthOfTextAtSize(text, fontSize) > width - 3
+        ) {
+          throw new Error(
+            'Text does not fit its PDF field: ' + text
+          );
+        }
+
+        const textWidth = normal.widthOfTextAtSize(
+          text,
+          fontSize
+        );
+
+        const x = align === 'center'
+          ? left + (width - textWidth) / 2
+          : left + 2;
+
+        page.drawText(text, {
+          x,
+          y: H - topBaseline,
+          size: fontSize,
+          font: normal,
+          color: navy
+        });
+      }
+
+      // ==================================================
+      // SIGNATURE POSITIONING
+      // ==================================================
+
+      const signatureWarnings = [];
+
+      async function signature(
+        page,
+        ref,
+        x,
+        top,
+        width,
+        height,
+        label
+      ) {
+        const raw = String(ref || '').trim();
+
+        if (!raw) {
+          signatureWarnings.push(
+            label + ': signature reference missing'
+          );
+          return;
+        }
+
+        const id = pdfSignatureId(raw);
+        const imageData = input.signatureImages?.[id];
+
+        if (!imageData || imageData.error || !imageData.base64) {
+          signatureWarnings.push(
+            label + ': signature image unavailable'
+          );
+          return;
+        }
+
+        try {
+          const bytes = pdfBase64ToBytes(imageData.base64);
+
+          const image = (
+            bytes[0] === 255 &&
+            bytes[1] === 216
+          )
+            ? await pdf.embedJpg(bytes)
+            : await pdf.embedPng(bytes);
+
+          const scale = Math.min(
+            width / image.width,
+            height / image.height
+          );
+
+          const w = image.width * scale;
+          const h = image.height * scale;
+
+          page.drawImage(image, {
+            x: x + (width - w) / 2,
+            y: H - top + (height - h) / 2 - height,
+            width: w,
+            height: h
+          });
+
+        } catch (error) {
+          signatureWarnings.push(
+            label + ': ' + error.message
+          );
+        }
+      }
+
+      // ==================================================
+      // PAGE 1 — DATE AND ROOM
+      // ==================================================
+
+      const roomNumber = String(input.villa || '')
+        .replace(/^TEST[-\s/]+/i, '')
+        .trim();
+
+      put(
+        p1,
+        pdfDate(input.departure, 'dd'),
+        149, 106, 30, 12, 'center'
+      );
+
+      put(
+        p1,
+        pdfDate(input.departure, 'MMM'),
+        188, 106, 42, 12, 'center'
+      );
+
+      put(
+        p1,
+        roomNumber,
+        432, 106, 44, 11, 'center'
+      );
+
+      // ==================================================
+      // PAGE 1 — EQUIPMENT TABLE
+      // ==================================================
+
+      const columns = [
+        {
+          type: 'mask',
+          x: 73.5,
+          width: 58.5
+        },
+        {
+          type: 'snorkel',
+          x: 133.5,
+          width: 62.5
+        },
+        {
+          type: 'fins',
+          x: 197.5,
+          width: 64.5
+        },
+        {
+          type: 'bag',
+          x: 263.5,
+          width: 112
+        }
+      ];
+
+      guests.forEach((guest, i) => {
+        const baseline = 184 + i * 25.08;
+
+        columns.forEach(column => {
+          const found = items.find(item =>
+            item.guestId === guest.id &&
+            item.type === column.type
+          );
+
+          if (found) {
+            put(
+              p1,
+              found.value,
+              column.x,
+              baseline,
+              column.width,
+              10,
+              'center'
+            );
+          }
+        });
+      });
+
+      // ==================================================
+      // PAGE 1 — MAIN GUEST
+      // ==================================================
+
+      const main = guests.find(
+        guest => Number(guest.age) >= 18
+      ) || guests[0];
+
+      put(
+        p1,
+        main.name,
+        26, 514, 257, 11, 'center'
+      );
+
+      put(
+        p1,
+        pdfDate(main.signedAt, 'dd/MM/yyyy'),
+        493, 514, 74, 9, 'center'
+      );
+
+      await signature(
+        p1,
+        main.signature,
+        390, 482, 95, 32,
+        'Main guest signature'
+      );
+
+      // ==================================================
+      // PAGE 1 — ISSUED BY
+      // ==================================================
+
+      const issuedBy = (
+        items.find(item => item.issuedBy) || {}
+      ).issuedBy || '';
+
+      const displayStaff = issuedBy.replace(
+        /\b[a-z]/g,
+        character => character.toUpperCase()
+      );
+
+      put(
+        p1,
+        displayStaff,
+        419, 575, 140, 13, 'center'
+      );
+
+      // Return fields remain blank.
+
+      // ==================================================
+      // PAGE 2 — PARTICIPANTS
+      // ==================================================
+
+      guests.forEach((guest, i) => {
+        const baseline = 641 + i * 13.18;
+
+        put(
+          p2,
+          guest.name,
+          90, baseline, 127, 8, 'left'
+        );
+
+        put(
+          p2,
+          guest.age,
+          222, baseline, 52, 8, 'center'
+        );
+
+        put(
+          p2,
+          roomNumber,
+          276, baseline, 37, 8, 'center'
+        );
+
+        put(
+          p2,
+          pdfDate(guest.signedAt, 'dd/MM/yy'),
+          315, baseline, 64, 8, 'center'
+        );
+      });
+
+      for (let i = 0; i < guests.length; i++) {
+        await signature(
+          p2,
+          guests[i].signature,
+          385,
+          632 + i * 13.18,
+          164,
+          11,
+          'Participant signature: ' + guests[i].name
+        );
+      }
+
+      // ==================================================
+      // PAGE 2 — GUARDIAN SIGNATURE
+      // ==================================================
+
+      const guardians = guests.filter(
+        guest => guest.guardianSignature
+      );
+
+      if (guardians.length === 1) {
+        await signature(
+          p2,
+          guardians[0].guardianSignature,
+          210, 780, 170, 22,
+          'Guardian signature'
+        );
+
+        put(
+          p2,
+          pdfDate(
+            guardians[0].signedAt,
+            'dd/MM/yyyy'
+          ),
+          445, 796, 108, 9, 'center'
+        );
+
+      } else if (guardians.length > 1) {
+        signatureWarnings.push(
+          'Multiple guardian signatures: original form has one parental consent field'
+        );
+      }
+
+      // ==================================================
+      // SAVE PDF THROUGH APPS SCRIPT
+      // ==================================================
+
+      const pdfBytes = await pdf.save({
+        useObjectStreams: false
+      });
+
+      const pdfBase64 = pdfBytesToBase64(pdfBytes);
+
+      const saved = await apiCall(
+        'rentalIssueEquipment',
+        {
+          rentalId,
+          pdfAction: 'savePdf',
+          pdfBase64
+        }
+      );
+
+      return {
+        ...saved,
+        signatureWarnings,
+        pageCount: pdf.getPageCount(),
+        guestCount: guests.length,
+        equipmentCount: items.length
+      };
+    }
+
+    // =====================================================
+    // CHECK PDF STATUS
+    // =====================================================
+
+    async function checkIssuedPDF(rentalId) {
+      const status = document.getElementById('pdfStatus');
+      const retry = document.getElementById('retryPDFButton');
+      const linkPanel = document.getElementById('pdfLinkPanel');
+
+      if (!status || !retry || !linkPanel) return;
+
+      status.textContent = 'Checking PDF...';
+      retry.hidden = true;
+
+      try {
+        const input = await apiCall(
+          'rentalIssueEquipment',
+          {
+            rentalId,
+            pdfAction: 'getInputs'
+          }
+        );
+
+        if (input.alreadyExists) {
+          status.textContent = 'PDF already saved.';
+
+          linkPanel.innerHTML = `
+            <a
+              class="pdf-link"
+              href="${escapeHtml(input.pdfUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Issued Equipment PDF
+            </a>
+          `;
+
+        } else {
+          status.textContent =
+            'PDF has not been generated yet.';
+
+          retry.hidden = false;
+        }
+
+      } catch (error) {
+        status.textContent =
+          'Could not check PDF: ' + error.message;
+
+        retry.hidden = false;
+      }
+    }
+
+    // =====================================================
+    // RETRY PDF WITHOUT ISSUING EQUIPMENT AGAIN
+    // =====================================================
+
+    async function retryIssuedPDF(rentalId) {
+      const status = document.getElementById('pdfStatus');
+      const retry = document.getElementById('retryPDFButton');
+      const linkPanel = document.getElementById('pdfLinkPanel');
+
+      retry.disabled = true;
+      status.textContent = 'Generating PDF...';
+
+      try {
+        const result = await generateIssuedPDF(rentalId);
+
+        status.textContent =
+          result.signatureWarnings?.length
+            ? 'PDF saved. Please check signature warnings.'
+            : 'PDF saved successfully.';
+
+        linkPanel.innerHTML = `
+          <a
+            class="pdf-link"
+            href="${escapeHtml(result.pdfUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Issued Equipment PDF
+          </a>
+        `;
+
+        retry.hidden = true;
+
+        if (result.signatureWarnings?.length) {
+          alert(
+            'PDF saved, but please check:\n\n' +
+            result.signatureWarnings.join('\n')
+          );
+        }
+
+      } catch (error) {
+        status.textContent =
+          'PDF generation failed: ' + error.message;
+
+        retry.hidden = false;
+
+      } finally {
+        retry.disabled = false;
+      }
+    }
+
+    // =====================================================
+    // EQUIPMENT EXCHANGE
+    // =====================================================
+
+    async function saveExchange(rentalId, equipmentId) {
+      const form = document.getElementById(
+        'exchange-' + equipmentId
+      );
+
+      const newNumber = form.querySelector(
+        '.new-number'
+      ).value.trim();
+
+      const exchangedBy = form.querySelector(
+        '.exchange-staff'
+      ).value.trim();
+
+      const message = form.querySelector('.form-message');
+      const button = form.querySelector('[data-save-exchange]');
+
+      if (!newNumber || !exchangedBy) {
+        message.textContent =
+          'Enter the new number and select a staff member.';
+        return;
+      }
+
+      button.disabled = true;
+      message.textContent = 'Saving exchange...';
+
+      try {
+        await apiCall('rentalExchangeEquipment', {
+          rentalId,
+          equipmentId,
+          newNumber,
+          exchangedBy
+        });
+
+        await openRegistration(rentalId);
+
+      } catch (error) {
+        message.textContent = 'Error: ' + error.message;
+        button.disabled = false;
+      }
+    }
+
+    // =====================================================
+    // RETURN SIGNATURE
+    // =====================================================
+
+    let signatureCanvas;
+    let signatureCtx;
+    let signatureDrawing = false;
+    let signatureHasInk = false;
+
+    function setupSignature() {
+      signatureCanvas = document.getElementById('returnSignature');
+
+      if (!signatureCanvas) return;
+
+      signatureCtx = signatureCanvas.getContext('2d');
+      signatureHasInk = false;
+
+      signatureCtx.strokeStyle = '#12385b';
+      signatureCtx.lineWidth = 3;
+      signatureCtx.lineCap = 'round';
+      signatureCtx.lineJoin = 'round';
+
+      const point = event => {
+        const rect = signatureCanvas.getBoundingClientRect();
+
+        return {
+          x: (event.clientX - rect.left) *
+            signatureCanvas.width / rect.width,
+
+          y: (event.clientY - rect.top) *
+            signatureCanvas.height / rect.height
+        };
+      };
+
+      signatureCanvas.addEventListener('pointerdown', event => {
+        event.preventDefault();
+
+        signatureCanvas.setPointerCapture(event.pointerId);
+
+        signatureDrawing = true;
+        signatureHasInk = true;
+
+        const p = point(event);
+
+        signatureCtx.beginPath();
+        signatureCtx.moveTo(p.x, p.y);
+        signatureCtx.lineTo(p.x + .1, p.y + .1);
+        signatureCtx.stroke();
+      });
+
+      signatureCanvas.addEventListener('pointermove', event => {
+        if (!signatureDrawing) return;
+
+        event.preventDefault();
+
+        const p = point(event);
+
+        signatureCtx.lineTo(p.x, p.y);
+        signatureCtx.stroke();
+      });
+
+      [
+        'pointerup',
+        'pointercancel',
+        'lostpointercapture'
+      ].forEach(type => {
+        signatureCanvas.addEventListener(
+          type,
+          () => signatureDrawing = false
+        );
+      });
+    }
+
+    function clearReturnSignature() {
+      if (signatureCanvas && signatureCtx) {
+        signatureCtx.clearRect(
+          0,
+          0,
+          signatureCanvas.width,
+          signatureCanvas.height
+        );
+      }
+
+      signatureHasInk = false;
+    }
+
+    function updateReturnMethod() {
+      const guest = document.querySelector(
+        'input[name="returnMethod"]:checked'
+      )?.value === 'GUEST';
+
+      const panel = document.getElementById('signaturePanel');
+
+      if (panel) {
+        panel.hidden = !guest;
+      }
+    }
+
+    function updateFinalReturnUI() {
+      const selectable = [
+        ...document.querySelectorAll('.return-item:not(:disabled)')
+      ];
+
+      const selected = selectable.filter(box => box.checked);
+
+      const final =
+        selected.length > 0 &&
+        selected.length === selectable.length;
+
+      document.getElementById('finalReturnPanel').hidden = !final;
+
+      document.getElementById('saveReturnButton').textContent =
+        final
+          ? 'Complete Final Return'
+          : 'Save Selected Returns';
+
+      if (final) {
+        updateReturnMethod();
+      }
+    }
+
+    // =====================================================
+    // RETURN EQUIPMENT
+    // =====================================================
+
+    async function saveReturn(rentalId) {
+      const selected = [
+        ...document.querySelectorAll('.return-item:checked')
+      ].map(box => box.value);
+
+      const outcomes = {};
+
+      selected.forEach(id => {
+        const condition = [
+          ...document.querySelectorAll('.return-condition')
+        ].find(el => el.dataset.equipmentId === id);
+
+        outcomes[id] = condition
+          ? condition.value
+          : 'RETURNED';
+      });
+
+      const allOutstanding = document.querySelectorAll(
+        '.return-item:not(:disabled)'
+      ).length;
+
+      const receivedBy = document.getElementById(
+        'receivedBy'
+      ).value.trim();
+
+      const message = document.getElementById('returnMessage');
+      const button = document.getElementById('saveReturnButton');
+
+      if (!selected.length) {
+        message.textContent =
+          'Select at least one item to return.';
+        return;
+      }
+
+      if (!receivedBy) {
+        message.textContent =
+          'Please select who received the equipment.';
+        return;
+      }
+
+      const final = selected.length === allOutstanding;
+
+      const method = final
+        ? document.querySelector(
+            'input[name="returnMethod"]:checked'
+          )?.value
+        : '';
+
+      if (
+        final &&
+        method === 'GUEST' &&
+        !signatureHasInk
+      ) {
+        message.textContent =
+          'Please ask the guest to sign.';
+        return;
+      }
+
+      const signatureData =
+        final && method === 'GUEST'
+          ? signatureCanvas.toDataURL('image/png')
+          : '';
+
+      button.disabled = true;
+      message.textContent = 'Saving return...';
+
+      try {
+        const result = await apiCall(
+          'rentalReturnEquipment',
+          {
+            rentalId,
+            equipmentIds: selected,
+            outcomes,
+            receivedBy,
+            method,
+            signatureData
+          }
+        );
+
+        alert(
+          result.finalReturn
+            ? 'All equipment returned. Registration completed.'
+            : 'Partial return saved.'
+        );
+
+        location.reload();
+
+      } catch (error) {
+        message.textContent = 'Error: ' + error.message;
+        button.disabled = false;
+      }
+    }
+
+    // =====================================================
+    // INITIAL LOAD
+    // =====================================================
+
+    window.onload = async function() {
+      try {
+        staffNames = await apiCall("rentalGetStaffList");
+
+      } catch (error) {
+        console.error(
+          "Could not load staff names:",
+          error
+        );
+
+        staffNames = [];
+      }
+
+      await loadRegistrations();
+    };
+
   </script>
 
 </body>
