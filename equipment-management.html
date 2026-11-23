@@ -720,58 +720,15 @@
       }
 
       if (registration.status === 'REGISTERED') {
-        const rows = registration.participants.map(guest => `
-          <div class="card">
-            <h3>
-              ${escapeHtml(guest.name)} — Age ${escapeHtml(guest.age)}
-            </h3>
-
-            <div
-              class="equipment-fields"
-              data-participant="${escapeHtml(guest.participantId)}"
-            >
-              <label>
-                Mask Number
-                <input class="mask" type="text" placeholder="e.g. 098 or S1">
-              </label>
-
-              <label>
-                Snorkel Number
-                <input class="snorkel" type="text" placeholder="e.g. 111 or S20">
-              </label>
-
-              <label>
-                Fin Size
-                <select class="fins">${finOptions()}</select>
-              </label>
-
-              <label>
-                Bag Number
-                <input class="bag" type="text" placeholder="e.g. 12">
-              </label>
-            </div>
-          </div>
-        `).join('');
-
-        showRegistrationPage(registration, rows + `
-          <div class="card">
-            <label>
-              Issued By
-              <select id="issuedBy">${staffOptions()}</select>
-            </label>
-
-            <button
-              id="saveIssueButton"
-              class="action-button"
-              onclick="saveEquipment('${escapeHtml(rentalId)}')"
-            >
-              Save & Issue Equipment
-            </button>
-
-            <p id="issueMessage" role="status"></p>
-          </div>
-        `);
-
+        showRegistrationPage(registration,
+          '<div class="card" id="equipmentDetail">Loading existing equipment...</div>');
+        try {
+          const details = await apiCall('rentalGetEquipmentDetails', { rentalId });
+          renderPendingEquipment(registration, details);
+        } catch (error) {
+          const panel = document.getElementById('equipmentDetail');
+          if (panel) panel.textContent = 'Could not load equipment: ' + error.message;
+        }
         return;
       }
 
@@ -792,6 +749,67 @@
         document.getElementById('equipmentDetail').textContent =
           'Error: ' + error.message;
       }
+    }
+
+    // =====================================================
+    // PENDING: EXISTING EQUIPMENT + NEW GUESTS
+    // =====================================================
+    function renderPendingEquipment(registration, details) {
+      const existing = (details.equipment || []);
+      const names = Object.fromEntries(registration.participants.map(p => [p.participantId, p.name]));
+      const historyById = {};
+      (details.history || []).forEach(h => (historyById[h.equipmentId] ||= []).push(h));
+      const existingIds = new Set(existing.map(e => e.participantId));
+      const newGuests = registration.participants.filter(p => !existingIds.has(p.participantId));
+      const alreadyIssued = existing.filter(e => e.status === 'ISSUED');
+      const priorItems = existing.filter(e => e.status !== 'ISSUED');
+
+      const issuedRows = alreadyIssued.map(e => `
+        <div class="equipment-item">
+          <strong>${escapeHtml(names[e.participantId] || 'Guest')}</strong>
+          — ${escapeHtml(e.type)}: <strong>${escapeHtml(e.number)}</strong>
+          <button type="button" class="secondary-button" data-exchange="${escapeHtml(e.equipmentId)}">Exchange</button>
+          ${(historyById[e.equipmentId] || []).map(h => `<div class="history">Previously ${escapeHtml(h.previousNumber)} → ${escapeHtml(h.newNumber)} · ${escapeHtml(h.exchangedBy)} · ${escapeHtml(h.exchangedAt)}</div>`).join('')}
+          <div class="exchange-form" id="exchange-${escapeHtml(e.equipmentId)}" hidden>
+            <label>New ${escapeHtml(e.type)} ${e.type.toLowerCase() === 'fins' ? 'size' : 'number'}
+              ${e.type.toLowerCase() === 'fins' ? `<select class="new-number">${finOptions(e.number)}</select>` : '<input class="new-number" type="text" placeholder="New number">'}
+            </label>
+            <label>Exchanged By <select class="exchange-staff">${staffOptions()}</select></label>
+            <button class="action-button" type="button" data-save-exchange="${escapeHtml(e.equipmentId)}">Save Exchange</button>
+            <p class="form-message" role="status"></p>
+          </div>
+        </div>`).join('');
+
+      const newRows = newGuests.map(guest => `
+        <div class="card">
+          <h3>${escapeHtml(guest.name)} — Age ${escapeHtml(guest.age)}</h3>
+          <p>New participant — equipment not yet issued</p>
+          <div class="equipment-fields" data-participant="${escapeHtml(guest.participantId)}">
+            <label>Mask Number <input class="mask" type="text" placeholder="e.g. 098 or S1"></label>
+            <label>Snorkel Number <input class="snorkel" type="text" placeholder="e.g. 111 or S20"></label>
+            <label>Fin Size <select class="fins">${finOptions()}</select></label>
+            <label>Bag Number <input class="bag" type="text" placeholder="e.g. 12"></label>
+          </div>
+        </div>`).join('');
+
+      const previouslyReturned = priorItems.length ? `<p>${priorItems.length} previously returned/resolved item(s) are preserved in the record.</p>` : '';
+      showRegistrationPage(registration, `
+        ${existing.length ? `<div class="card"><h3>Already Issued Equipment</h3>
+          <p>${alreadyIssued.length} item(s) currently issued. Existing equipment is preserved.</p>
+          ${issuedRows || '<p>No outstanding equipment.</p>'}${previouslyReturned}
+        </div>` : ''}
+        ${newRows || '<div class="card"><p>All participants have equipment records. No new equipment needs issuing.</p></div>'}
+        ${newGuests.length ? `<div class="card"><label>Issued By
+          <select id="issuedBy">${staffOptions()}</select></label>
+          <button id="saveIssueButton" class="action-button" onclick="saveEquipment('${escapeHtml(registration.rentalId)}')">Save & Issue Equipment</button>
+          <p id="issueMessage" role="status"></p></div>` : ''}
+      `);
+      document.querySelectorAll('[data-exchange]').forEach(btn => btn.addEventListener('click', () => {
+        const form = document.getElementById('exchange-' + btn.dataset.exchange);
+        form.hidden = !form.hidden;
+      }));
+      document.querySelectorAll('[data-save-exchange]').forEach(btn => btn.addEventListener('click', () =>
+        saveExchange(registration.rentalId, btn.dataset.saveExchange)));
     }
 
     // =====================================================
