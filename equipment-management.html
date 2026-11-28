@@ -447,7 +447,7 @@
         headers: {
           "Content-Type": "text/plain;charset=utf-8"
         },
-        body: JSON.stringify({ action, ...payload })
+        body: JSON.stringify({ action, ...payload, token: localStorage.getItem("blueWaveSessionToken") || "" })
       });
 
       const result = await response.json();
@@ -1269,6 +1269,7 @@
         };
       }
 
+      if (!input.pdfRevision) throw new Error("Updated backend is required before PDF generation.");
       const guests = input.guests || [];
       const items = input.items || [];
 
@@ -1491,6 +1492,27 @@
             );
           }
         });
+        const resolved = items.filter(item => item.guestId === guest.id);
+        const labels = {mask:'Mask', snorkel:'Snorkel', fins:'Fins', bag:'Bag'};
+        const remarks = ['RETURNED','DAMAGED','LOST'].map(state => {
+          const names = resolved.filter(item => item.status === state)
+            .map(item => labels[item.type] || item.type);
+          return names.length ? names.join(', ') + ' ' + state.toLowerCase() : '';
+        }).filter(Boolean);
+        if (remarks.length) {
+          const lines = remarks.join('; ').split(' ');
+          const wrapped = [];
+          let line = '';
+          for (const word of lines) {
+            const next = line ? line + ' ' + word : word;
+            if (normal.widthOfTextAtSize(next, 7) > 193 && line) {
+              wrapped.push(line); line = word;
+            } else { line = next; }
+          }
+          if (line) wrapped.push(line);
+          if (wrapped.length > 3) throw new Error('Return remarks exceed available space.');
+          wrapped.forEach((line, j) => put(p1, line, 384, baseline + (j - (wrapped.length-1)/2)*7.5, 197, 7));
+        }
       });
 
       // ==================================================
@@ -1539,7 +1561,17 @@
         419, 575, 140, 13, 'center'
       );
 
-      // Return fields remain blank.
+      // Final return confirmation (original two-page form).
+      const confirmation = input.confirmation;
+      if (confirmation) {
+        if (confirmation.method === 'GUEST') {
+          await signature(p1, confirmation.signature, 429, 638, 85, 35, 'Final return signature');
+        } else if (confirmation.method === 'RECEPTION') {
+          put(p1, 'Via reception', 429, 669, 85, 8, 'center');
+        }
+        put(p1, confirmation.completedAt, 514, 669, 66, 8, 'center');
+        put(p1, confirmation.receivedBy, 450, 757, 115, 11, 'center');
+      }
 
       // ==================================================
       // PAGE 2 — PARTICIPANTS
@@ -1631,7 +1663,8 @@
         {
           rentalId,
           pdfAction: 'savePdf',
-          pdfBase64
+          pdfBase64,
+          pdfRevision: input.pdfRevision
         }
       );
 
@@ -1683,7 +1716,7 @@
 
         } else {
           status.textContent =
-            'PDF has not been generated yet.';
+            input.existingPDF ? 'PDF needs updating.' : 'PDF has not been generated yet.';
 
           retry.hidden = false;
         }
@@ -1751,6 +1784,17 @@
     // EQUIPMENT EXCHANGE
     // =====================================================
 
+    async function refreshTransactionPDF(rentalId) {
+      try {
+        const result = await generateIssuedPDF(rentalId);
+        if (result.signatureWarnings?.length) {
+          alert('PDF saved. Please check signatures: \n' + result.signatureWarnings.join('\n'));
+        }
+      } catch (error) {
+        alert('Transaction saved, but PDF update failed. Do not repeat the transaction. Retry PDF from the rental details after refreshing.\n' + error.message);
+      }
+    }
+
     async function saveExchange(rentalId, equipmentId) {
       const form = document.getElementById(
         'exchange-' + equipmentId
@@ -1784,6 +1828,8 @@
           exchangedBy
         });
 
+        message.textContent = 'Exchange saved. Updating PDF...';
+        await refreshTransactionPDF(rentalId);
         await openRegistration(rentalId);
 
       } catch (error) {
@@ -1996,6 +2042,8 @@
           }
         );
 
+        message.textContent = 'Return saved. Updating PDF...';
+        await refreshTransactionPDF(rentalId);
         alert(
           result.finalReturn
             ? 'All equipment returned. Registration completed.'
